@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Media Studio Publisher</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f8fafc; --card: #ffffff; --fg: #0f172a; --muted: #475569; --accent: #f97316; --border: #cbd5e1; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f172a; --card: #1e293b; --fg: #f8fafc; --muted: #94a3b8; --accent: #fb923c; --border: #334155; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.65; }
+    main { max-width: 780px; margin: 48px auto; padding: 0 20px; }
+    .card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 32px; }
+    h1 { margin: 0 0 6px; font-size: 30px; }
+    .meta { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    h2 { margin-top: 28px; font-size: 20px; }
+    p, li, td, th { color: var(--muted); }
+    strong { color: var(--fg); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--fg); font-weight: 700; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+    a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav { display: flex; gap: 16px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <div class="meta">Media Studio Publisher &middot; Last updated: December 7, 2026</div>
+
+      <p>
+        <strong>Media Studio Publisher</strong> is an internal, single-owner publishing automation tool operated by Nam Le to upload short-form educational videos and captions to the owner's own accounts, including <a href="https://www.youtube.com/@bit30s" rel="noopener noreferrer">BIT 30s (@bit30s)</a>.
+      </p>
+
+      <h2>1. Data Accessed</h2>
+      <p>All API access occurs strictly with the owner's explicit OAuth authorization and applies only to the owner's own channels and accounts:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Platform</th>
+            <th>API / Scope</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>YouTube</td>
+            <td><code>channels.list</code> (<code>mine=true</code>)</td>
+            <td>Verify the signed-in channel handle (e.g. <code>@bit30s</code>) before uploading to prevent misdirected uploads.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>YouTube</td>
+            <td><code>videos.insert</code>, <code>captions.insert</code></td>
+            <td>Upload rendered video episodes with title, description, tags, and Vietnamese subtitle tracks (<code>.srt</code>).</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>TikTok</td>
+            <td><code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code></td>
+            <td>Confirm the target creator account and upload short-form video drafts or posts.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Facebook / Meta</td>
+            <td>Reels publishing</td>
+            <td>Confirm the target Page and publish video episodes as Reels.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Media Studio Publisher does <strong>not</strong> read, collect, store, analyze, or sell data belonging to any third-party users, viewers, comments, subscribers, or external accounts. There are no cookies, analytics trackers, or advertisements.
+      </p>
+
+      <h2>2. YouTube API Services &amp; Google Privacy Policy</h2>
+      <p>
+        Media Studio Publisher uses YouTube API Services. By using this tool, the owner agrees to the
+        <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a>.
+        Google's data practices are described in the
+        <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
+      </p>
+
+      <h2>3. Storage &amp; Security</h2>
+      <ul>
+        <li>OAuth client credentials and refresh tokens are stored locally on the owner's machine in git-ignored credential files (mode <code>0600</code>) or encrypted environment secrets.</li>
+        <li>Upload receipts (video IDs and links) are stored locally alongside rendered outputs solely for tracking published episodes.</li>
+      </ul>
+
+      <h2>4. Revoking Access &amp; Deleting Data</h2>
+      <p>The owner may revoke access at any time:</p>
+      <ul>
+        <li><strong>Google / YouTube:</strong> <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a></li>
+        <li><strong>TikTok:</strong> App Settings &rarr; Security &rarr; Manage app permissions</li>
+        <li><strong>Facebook:</strong> Page Settings &rarr; Business integrations</li>
+      </ul>
+      <p>Revoking access immediately invalidates stored tokens, and local credential files can be deleted directly from disk.</p>
+
+      <h2>5. Contact</h2>
+      <p>
+        Questions regarding this policy can be submitted via
+        <a href="https://github.com/namle0108/media-studio/issues" rel="noopener noreferrer">github.com/namle0108/media-studio/issues</a>.
+      </p>
+
+      <nav>
+        <a href="./">&larr; Home</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
